@@ -157,10 +157,43 @@ nav {
   border-color: var(--accent);
   color: var(--accent);
 }
-.btn-mode {
+/* Circular icon-chip light/dark toggle — soft tinted background,
+   no visible border, single glyph swapped via [data-theme]. Sized
+   to sit comfortably next to the other nav buttons. */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   background: var(--bg2);
+  border: none;
   color: var(--text2);
-  border: 1px solid var(--border);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.theme-toggle:hover {
+  background: var(--bg3);
+  color: var(--accent);
+}
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+}
+/* Dark mode (default): show sun (tap to go light), hide moon */
+.theme-toggle .icon-moon {
+  display: none;
+}
+/* Light mode: show moon (tap to go dark), hide sun */
+[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
 }
 
 /* Hamburger toggle — shown only on mobile */
@@ -910,10 +943,6 @@ footer {
     border-bottom: none;
   }
 
-  .nav-right .btn-outline {
-    display: none;
-  }
-
   .hero {
     padding: 96px 24px 56px;
   }
@@ -1026,10 +1055,17 @@ footer {
   .nav-logo {
     font-size: 1rem;
   }
-  .btn-primary,
-  .btn-mode {
+  .btn-primary {
     padding: 8px 14px;
     font-size: 0.76rem;
+  }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+  .theme-toggle svg {
+    width: 15px;
+    height: 15px;
   }
 
   .hero {

@@ -60,12 +60,39 @@
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-right">
-        <button class="btn btn-mode" onclick="toggleTheme()" id="modeBtn">
-          Light
-        </button>
-        <a class="btn btn-outline" href="https://github.com" target="_blank"
-          >GitHub</a
+        <button
+          class="theme-toggle"
+          onclick="toggleTheme()"
+          id="modeBtn"
+          aria-label="Toggle light and dark mode"
         >
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"
+            />
+          </svg>
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" />
+          </svg>
+        </button>
         <a class="btn btn-primary" href="https://studymind--ai.streamlit.app/"
           >Launch App →</a
         >
@@ -99,9 +126,6 @@
         <div class="hero-cta" id="heroCta">
           <a class="btn btn-primary" href="https://studymind--ai.streamlit.app/"
             >Open Workspace →</a
-          >
-          <a class="btn btn-outline" href="https://github.com" target="_blank"
-            >View Source</a
           >
         </div>
       </div>
@@ -678,9 +702,6 @@
         <a class="btn btn-primary" href="https://studymind--ai.streamlit.app/"
           >Open Workspace →</a
         >
-        <a class="btn btn-outline" href="https://github.com" target="_blank"
-          >View on GitHub</a
-        >
       </div>
     </div>
 
@@ -689,7 +710,6 @@
       <div class="footer-copy">© 2026 StudyMind AI · Built with RAG</div>
       <div class="footer-email">chaudharymayank996@gmail.com</div>
       <div class="footer-links">
-        <a href="https://github.com" target="_blank">GitHub</a>
         <a href="/main">App</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -850,10 +870,8 @@
         const isLight = document.documentElement.hasAttribute("data-theme");
         if (isLight) {
           document.documentElement.removeAttribute("data-theme");
-          document.getElementById("modeBtn").textContent = "Light";
         } else {
           document.documentElement.setAttribute("data-theme", "light");
-          document.getElementById("modeBtn").textContent = "Dark";
         }
       }
 
